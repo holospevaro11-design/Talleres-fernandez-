@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talleres Fernández | Taller mecánico en el Albaicín, Granada</title>
+<meta name="description" content="Mecánica general, diagnosis electrónica y revisiones pre-ITV en el Albaicín, Granada. Multimarca. Cjón. Poco Trigo, 12. Lunes a viernes de 8:00 a 16:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --graphite:#1a1d24;
+    --graphite-2:#242833;
+    --graphite-3:#2f3543;
+    --steel:#2c5f7c;
+    --steel-light:#5a9bc2;
+    --amber:#f2a900;
+    --amber-dark:#c98600;
+    --plaster:#f5f2ea;
+    --plaster-dim:#e8e3d6;
+    --green-ok:#3f8556;
+    --ink:#14161b;
+    --line:rgba(20,22,27,0.12);
+    --line-dark:rgba(245,242,234,0.12);
+
+    --font-display:'Oswald', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'Space Mono', monospace;
+
+    --radius-s:4px;
+    --radius-m:10px;
+    --container:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--plaster);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  h1,h2,h3,h4{font-family:var(--font-display); text-transform:uppercase; letter-spacing:0.01em; margin:0; line-height:1.08;}
+  p{margin:0;}
+  ul{margin:0; padding:0; list-style:none;}
+  button{font-family:inherit; cursor:pointer;}
+  .container{max-width:var(--container); margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--steel);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:2px;
+    background:var(--amber);
+    display:inline-block;
+  }
+  .section{padding:88px 0;}
+  @media (max-width:720px){ .section{padding:64px 0;} }
+
+  :focus-visible{outline:3px solid var(--amber); outline-offset:2px;}
+
+  /* ============ HAZARD STRIPE ============ */
+  .stripe{
+    height:14px;
+    background:repeating-linear-gradient(135deg, var(--amber) 0 22px, var(--graphite) 22px 44px);
+  }
+  .stripe--thin{height:8px;}
+
+  /* ============ BUTTONS ============ */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 26px;
+    border-radius:var(--radius-s);
+    font-family:var(--font-display);
+    font-size:16px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    border:2px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn:active{ transform:translateY(0); }
+  .btn svg{width:20px; height:20px; flex:none;}
+  .btn--call{
+    background:var(--amber);
+    color:var(--ink);
+    box-shadow:4px 4px 0 var(--graphite);
+  }
+  .btn--call:hover{ box-shadow:6px 6px 0 var(--graphite); }
+  .btn--whatsapp{
+    background:var(--green-ok);
+    color:#fff;
+    box-shadow:4px 4px 0 var(--graphite);
+  }
+  .btn--whatsapp:hover{ box-shadow:6px 6px 0 var(--graphite); }
+  .btn--ghost{
+    background:transparent;
+    color:var(--plaster);
+    border-color:var(--line-dark);
+  }
+  .btn--ghost:hover{ border-color:var(--amber); color:var(--amber); }
+  .btn--ghost-dark{
+    background:transparent;
+    color:var(--ink);
+    border-color:var(--line);
+  }
+  .btn--ghost-dark:hover{ border-color:var(--steel); color:var(--steel); }
+  .btn--block{ width:100%; justify-content:center; }
+
+  /* ============ HEADER ============ */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(26,29,36,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px;
+    max-width:var(--container); margin:0 auto;
+  }
+  .brand{ display:flex; flex-direction:column; color:var(--plaster); }
+  .brand strong{
+    font-family:var(--font-display);
+    font-size:22px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    color:var(--plaster);
+  }
+  .brand span{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin-top:2px;
+  }
+  .nav-links{
+    display:flex; align-items:center; gap:30px;
+  }
+  .nav-links a{
+    font-family:var(--font-display);
+    font-size:14.5px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    color:var(--plaster);
+    opacity:0.85;
+    position:relative;
+    padding:4px 0;
+  }
+  .nav-links a:hover{ opacity:1; color:var(--amber); }
+  .nav-actions{ display:flex; align-items:center; gap:12px; }
+  .nav-actions .btn{ padding:11px 18px; font-size:14px; }
+  .burger{
+    display:none;
+    background:none; border:none; color:var(--plaster);
+    width:40px; height:40px; align-items:center; justify-content:center;
+  }
+  .burger svg{ width:24px; height:24px; }
+
+  .mobile-panel{
+    display:none;
+    background:var(--graphite-2);
+    border-top:1px solid var(--line-dark);
+  }
+  .mobile-panel.open{ display:block; }
+  .mobile-panel .container{ padding:18px 24px 26px; display:flex; flex-direction:column; gap:16px; }
+  .mobile-panel a{
+    font-family:var(--font-display);
+    font-size:17px; text-transform:uppercase; color:var(--plaster);
+    padding:8px 0; border-bottom:1px solid var(--line-dark);
+  }
+
+  @media (max-width:900px){
+    .nav-links{ display:none; }
+    .nav-actions .btn--call span.long, .nav-actions .btn--whatsapp span.long{ display:none; }
+    .burger{ display:flex; }
+  }
+  @media (max-width:560px){
+    .nav-actions{ display:none; }
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    background:
+      radial-gradient(ellipse at 80% 0%, rgba(44,95,124,0.35), transparent 55%),
+      linear-gradient(180deg, var(--graphite) 0%, var(--graphite-2) 100%);
+    color:var(--plaster);
+    position:relative;
+    overflow:hidden;
+    padding:76px 0 64px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:48px;
+    align-items:center;
+  }
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; gap:44px; }
+    .hero-visual{ order:-1; }
+  }
+  .hero h1{
+    font-size:clamp(34px, 5.2vw, 56px);
+    color:var(--plaster);
+    margin-top:18px;
+  }
+  .hero h1 em{ font-style:normal; color:var(--amber); }
+  .hero-sub{
+    margin-top:20px;
+    font-size:17.5px;
+    color:rgba(245,242,234,0.78);
+    max-width:520px;
+  }
+  .hero-chips{
+    display:flex; flex-wrap:wrap; gap:12px;
+    margin-top:28px;
+  }
+  .chip{
+    display:flex; align-items:center; gap:9px;
+    background:rgba(245,242,234,0.06);
+    border:1px solid var(--line-dark);
+    padding:10px 14px;
+    border-radius:999px;
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--plaster);
+  }
+  .chip svg{ width:16px; height:16px; color:var(--amber); flex:none; }
+  .hero-ctas{
+    display:flex; flex-wrap:wrap; gap:14px;
+    margin-top:34px;
+  }
+
+  /* Gauge + stamp visual */
+  .hero-visual{ position:relative; display:flex; justify-content:center; }
+  .gauge-card{
+    background:var(--graphite-2);
+    border:1px solid var(--line-dark);
+    border-radius:var(--radius-m);
+    padding:30px 30px 24px;
+    width:100%; max-width:400px;
+    position:relative;
+  }
+  .gauge-card .eyebrow{ color:var(--steel-light); }
+  .gauge-wrap{ display:flex; justify-content:center; margin-top:14px; }
+  .gauge-caption{
+    text-align:center; margin-top:6px;
+    font-family:var(--font-mono);
+    font-size:12px; letter-spacing:0.1em;
+    color:rgba(245,242,234,0.6);
+    text-transform:uppercase;
+  }
+  .needle{
+    transform-origin:100px 100px;
+    transition:transform 1.1s cubic-bezier(.2,.9,.25,1);
+    transform:rotate(-90deg);
+  }
+  .gauge-in-view .needle{ transform:rotate(28deg); }
+
+  .stamp{
+    position:absolute;
+    top:-26px; right:-14px;
+    width:118px; height:118px;
+    animation:stamp-in .6s ease .3s backwards;
+  }
+  @media (max-width:480px){
+    .stamp{ width:92px; height:92px; top:-18px; right:-6px; }
+    .gauge-card{ padding:24px 20px 20px; }
+  }
+  @keyframes stamp-in{ from{ opacity:0; transform:scale(0.6) rotate(-24deg);} to{ opacity:1; transform:scale(1) rotate(-10deg);} }
+
+  /* ============ TRUST MARQUEE ============ */
+  .marquee{
+    background:var(--graphite);
+    border-top:1px solid var(--line-dark);
+    border-bottom:1px solid var(--line-dark);
+    overflow:hidden;
+    padding:14px 0;
+  }
+  .marquee-track{
+    display:flex; gap:48px;
+    width:max-content;
+    animation:scroll-left 26s linear infinite;
+  }
+  @media (prefers-reduced-motion:reduce){ .marquee-track{ animation:none; flex-wrap:wrap; } }
+  @keyframes scroll-left{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+  .marquee-item{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--font-display);
+    font-size:14px; letter-spacing:0.08em;
+    color:var(--plaster);
+    text-transform:uppercase;
+    opacity:0.85;
+  }
+  .marquee-item svg{ width:16px; height:16px; color:var(--amber); }
+  .marquee-dot{ color:var(--amber); }
+
+  /* ============ REVEAL ============ */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ============ SERVICES ============ */
+  .services-head{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap;
+    margin-bottom:40px;
+  }
+  .services-head h2{ font-size:clamp(28px,4vw,40px); margin-top:10px; }
+  .services-head p{ max-width:440px; color:#4a4d55; }
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+  @media (max-width:940px){ .services-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:600px){ .services-grid{ grid-template-columns:1fr; } }
+
+  .service-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius-m);
+    padding:26px 24px;
+    position:relative;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .service-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 30px -18px rgba(20,22,27,0.35);
+    border-color:var(--steel);
+  }
+  .service-card .num{
+    position:absolute; top:20px; right:22px;
+    font-family:var(--font-mono); font-size:12px; color:var(--line);
+    color:#c9c4b4;
+  }
+  .service-icon{
+    width:52px; height:52px;
+    border-radius:var(--radius-s);
+    background:var(--graphite);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+  }
+  .service-icon svg{ width:26px; height:26px; color:var(--amber); }
+  .service-card h3{ font-size:19px; text-transform:none; letter-spacing:0; }
+  .service-card p{ margin-top:10px; font-size:14.5px; color:#54575e; }
+  .service-card--wide{ grid-column:span 1; }
+
+  /* ============ WHY US ============ */
+  .why{ background:var(--plaster-dim); }
+  .why-grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;
+  }
+  @media (max-width:860px){ .why-grid{ grid-template-columns:1fr; } }
+  .why-list{ display:flex; flex-direction:column; gap:22px; margin-top:26px; }
+  .why-item{ display:flex; gap:16px; }
+  .why-item .ico{
+    flex:none; width:44px; height:44px; border-radius:50%;
+    background:var(--ink); display:flex; align-items:center; justify-content:center;
+  }
+  .why-item .ico svg{ width:22px; height:22px; color:var(--amber); }
+  .why-item h4{ font-size:16.5px; text-transform:none; letter-spacing:0; }
+  .why-item p{ margin-top:5px; font-size:14.5px; color:#54575e; max-width:440px; }
+
+  .badge-panel{
+    background:var(--ink);
+    border-radius:var(--radius-m);
+    padding:8px;
+  }
+  .badge-panel-inner{
+    border:1px dashed rgba(245,242,234,0.25);
+    border-radius:6px;
+    padding:34px 26px;
+    display:grid; grid-template-columns:1fr 1fr; gap:26px;
+  }
+  .badge{ text-align:center; color:var(--plaster); }
+  .badge svg{ width:34px; height:34px; margin:0 auto 10px; color:var(--amber); }
+  .badge span{ display:block; font-family:var(--font-mono); font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(245,242,234,0.85); }
+
+  /* ============ REVIEWS ============ */
+  .reviews-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  }
+  @media (max-width:900px){ .reviews-grid{ grid-template-columns:1fr; } }
+  .review-card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius-m);
+    padding:26px; display:flex; flex-direction:column; gap:14px;
+  }
+  .stars{ display:flex; gap:3px; }
+  .stars svg{ width:17px; height:17px; color:var(--amber); }
+  .review-card p.quote{ font-size:15px; color:#33353a; }
+  .review-who{ display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:10px; border-top:1px solid var(--line); }
+  .avatar{
+    width:38px; height:38px; border-radius:50%;
+    background:var(--steel); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-size:15px;
+  }
+  .review-who div strong{ display:block; font-size:14px; }
+  .review-who div span{ font-family:var(--font-mono); font-size:11.5px; color:#8a8d94; }
+  .reviews-note{
+    margin-top:26px; font-size:12.5px; color:#8a8d94; font-family:var(--font-mono);
+  }
+
+  /* ============ HOURS + MAP ============ */
+  .find-us{ background:var(--graphite); color:var(--plaster); }
+  .find-grid{
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:40px;
+  }
+  @media (max-width:900px){ .find-grid{ grid-template-columns:1fr; } }
+
+  .info-card{
+    background:var(--graphite-2);
+    border:1px solid var(--line-dark);
+    border-radius:var(--radius-m);
+    padding:30px;
+  }
+  .status-row{
+    display:flex; align-items:center; gap:10px;
+    margin-top:16px;
+    font-family:var(--font-mono); font-size:13.5px;
+  }
+  .status-dot{ width:10px; height:10px; border-radius:50%; background:#8a8d94; flex:none; }
+  .status-dot.open{ background:var(--green-ok); box-shadow:0 0 0 4px rgba(63,133,86,0.25); }
+  .status-dot.closed{ background:#c0453f; box-shadow:0 0 0 4px rgba(192,69,63,0.2); }
+
+  .hours-table{ width:100%; margin-top:20px; border-collapse:collapse; }
+  .hours-table td{
+    padding:10px 0; border-bottom:1px solid var(--line-dark);
+    font-family:var(--font-mono); font-size:14px;
+  }
+  .hours-table td:first-child{ color:rgba(245,242,234,0.6); }
+  .hours-table td:last-child{ text-align:right; }
+  .hours-table tr.today td{ color:var(--amber); }
+
+  .addr-block{ display:flex; gap:14px; margin-top:26px; }
+  .addr-block svg{ width:22px; height:22px; color:var(--amber); flex:none; margin-top:2px; }
+  .addr-block strong{ display:block; font-size:15.5px; }
+  .addr-block span{ font-size:14px; color:rgba(245,242,234,0.7); }
+
+  .contact-lines{ margin-top:22px; display:flex; flex-direction:column; gap:10px; }
+  .contact-line{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--font-mono); font-size:14.5px;
+  }
+  .contact-line svg{ width:18px; height:18px; color:var(--steel-light); }
+
+  .map-wrap{
+    border-radius:var(--radius-m);
+    overflow:hidden;
+    border:1px solid var(--line-dark);
+    background:var(--graphite-2);
+    min-height:340px;
+    display:flex; flex-direction:column;
+  }
+  .map-wrap iframe{ width:100%; height:100%; min-height:300px; border:0; flex:1; filter:grayscale(0.15) contrast(1.05); }
+  .map-foot{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:16px 18px;
+    border-top:1px solid var(--line-dark);
+    flex-wrap:wrap;
+  }
+  .map-foot span{ font-family:var(--font-mono); font-size:12.5px; color:rgba(245,242,234,0.65); }
+
+  /* ============ CTA BANNER ============ */
+  .cta-banner{
+    background:var(--amber);
+    color:var(--ink);
+    padding:56px 0;
+  }
+  .cta-inner{
+    display:flex; align-items:center; justify-content:space-between; gap:26px; flex-wrap:wrap;
+  }
+  .cta-inner h2{ font-size:clamp(24px,3.4vw,32px); max-width:560px; }
+  .cta-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .cta-actions .btn--call{ background:var(--ink); color:var(--plaster); box-shadow:4px 4px 0 var(--graphite-3); }
+  .cta-actions .btn--whatsapp{ box-shadow:4px 4px 0 var(--graphite-3); }
+
+  /* ============ FOOTER ============ */
+  footer{ background:var(--ink); color:rgba(245,242,234,0.75); padding:64px 0 0; }
+  .foot-grid{
+    display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px;
+    padding-bottom:44px;
+    border-bottom:1px solid var(--line-dark);
+  }
+  @media (max-width:760px){ .foot-grid{ grid-template-columns:1fr; gap:32px; } }
+  .foot-brand strong{
+    font-family:var(--font-display); font-size:20px; color:var(--plaster); text-transform:uppercase; letter-spacing:0.03em;
+  }
+  .foot-brand p{ margin-top:12px; font-size:14px; max-width:320px; color:rgba(245,242,234,0.55); }
+  footer h5{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--amber); margin-bottom:16px;
+  }
+  footer .flinks li{ margin-bottom:10px; }
+  footer .flinks a{ font-size:14.5px; color:rgba(245,242,234,0.75); }
+  footer .flinks a:hover{ color:var(--amber); }
+  footer .fcontact li{ display:flex; gap:10px; margin-bottom:12px; font-size:14px; align-items:flex-start; }
+  footer .fcontact svg{ width:17px; height:17px; color:var(--steel-light); flex:none; margin-top:2px; }
+  .foot-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    padding:22px 0; font-size:12.5px; color:rgba(245,242,234,0.45); font-family:var(--font-mono);
+  }
+
+  /* ============ STICKY MOBILE BAR ============ */
+  .mobile-bar{
+    display:none;
+    position:fixed; left:0; right:0; bottom:0; z-index:200;
+    background:var(--graphite);
+    border-top:2px solid var(--amber);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    gap:10px;
+  }
+  .mobile-bar .btn{ flex:1; padding:13px 10px; font-size:14px; box-shadow:none; }
+  @media (max-width:720px){
+    .mobile-bar{ display:flex; }
+    body{ padding-bottom:74px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <nav class="nav">
+    <a href="#top" class="brand">
+      <strong>Talleres Fernández</strong>
+      <span>Albaicín · Granada</span>
+    </a>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#por-que">Por qué elegirnos</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn--ghost" href="tel:+34958270910"><span class="long">958 27 09 10</span><span class="short">Llamar</span></a>
+      <a class="btn btn--whatsapp" href="https://wa.me/34622422018" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.4-4.2A8 8 0 1 1 9 18.5L4 20Z"/><path d="M8.5 9.7c.3 2 2.8 4.5 4.8 4.8.9.1 1.6-.6 1.9-1.4l-2-1.3-1 .8c-.9-.5-1.8-1.4-2.3-2.3l.8-1-1.3-2c-.9.3-1.6 1-1.4 1.9Z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <button class="burger" id="burgerBtn" aria-label="Abrir menú" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </nav>
+  <div class="mobile-panel" id="mobilePanel">
+    <div class="container">
+      <a href="#servicios">Servicios</a>
+      <a href="#por-que">Por qué elegirnos</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn btn--call btn--block" href="tel:+34958270910">Llamar · 958 27 09 10</a>
+      <a class="btn btn--whatsapp btn--block" href="https://wa.me/34622422018" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Taller mecánico · Barrio del Albaicín</span>
+      <h1>Tu coche, en manos de confianza en el <em>Albaicín</em></h1>
+      <p class="hero-sub">Mecánica general, mantenimiento, diagnosis electrónica y revisiones pre-ITV. Trabajamos con todas las marcas, a pie de barrio, en Cjón. Poco Trigo, 12.</p>
+
+      <div class="hero-chips">
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+          L–V · 8:00–16:00
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          Cjón. Poco Trigo, 12
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01"/></svg>
+          Multimarca
+        </span>
+      </div>
+
+      <div class="hero-ctas">
+        <a class="btn btn--call" href="tel:+34958270910">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+          Llamar ahora
+        </a>
+        <a class="btn btn--whatsapp" href="https://wa.me/34622422018" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.4-4.2A8 8 0 1 1 9 18.5L4 20Z"/><path d="M8.5 9.7c.3 2 2.8 4.5 4.8 4.8.9.1 1.6-.6 1.9-1.4l-2-1.3-1 .8c-.9-.5-1.8-1.4-2.3-2.3l.8-1-1.3-2c-.9.3-1.6 1-1.4 1.9Z"/></svg>
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="gauge-card" id="gaugeCard">
+        <span class="eyebrow">Diagnosis electrónica</span>
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 200 120" width="260" height="156">
+            <path d="M14 100 A86 86 0 0 1 60 22" fill="none" stroke="#c0453f" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+            <path d="M60 22 A86 86 0 0 1 140 22" fill="none" stroke="#3f8556" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+            <path d="M140 22 A86 86 0 0 1 186 100" fill="none" stroke="#c98600" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+            <g class="needle">
+              <line x1="100" y1="100" x2="100" y2="30" stroke="#f5f2ea" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="7" fill="#f2a900"/>
+            </g>
+          </svg>
+        </div>
+        <p class="gauge-caption">Punto óptimo de revisión</p>
+      </div>
+      <svg class="stamp" viewBox="0 0 120 120">
+        <defs>
+          <path id="stampCircle" d="M 60,60 m -46,0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0"/>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="#1a1d24" stroke="#f2a900" stroke-width="2"/>
+        <circle cx="60" cy="60" r="46" fill="none" stroke="#f2a900" stroke-width="1" stroke-dasharray="2 3"/>
+        <text font-family="Space Mono, monospace" font-size="8.3" fill="#f2a900" letter-spacing="1.5">
+          <textPath href="#stampCircle" startOffset="0%">REVISIÓN PRE-ITV · ALBAICÍN GRANADA · </textPath>
+        </text>
+        <path d="M45 61l10 10 20-22" fill="none" stroke="#f5f2ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="stripe"></div>
+
+<!-- ============ TRUST MARQUEE ============ -->
+<div class="marquee" aria-hidden="false">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/></svg>Multimarca</span>
+    <span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Diagnosis electrónica</span>
+    <span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Revisiones pre-ITV</span>
+    <span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Mecánica general</span>
+    <span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Mantenimiento del automóvil</span>
+    <span class="marquee-item marquee-dot">●</span>
+    <!-- duplicado para loop continuo -->
+    <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/></svg>Multimarca</span>
+    <span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Diagnosis electrónica</span>
+    <span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Revisiones pre-ITV</span>
+    <span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Mecánica general</span>
+    <span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Mantenimiento del automóvil</span>
+    <span class="marquee-item marquee-dot">●</span>
+  </div>
+</div>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="section" id="servicios">
+  <div class="container">
+    <div class="services-head reveal">
+      <div>
+        <span class="eyebrow">Especialidades</span>
+        <h2>Todo lo que tu coche necesita</h2>
+      </div>
+      <p>Reparamos y revisamos cualquier marca y modelo, con diagnosis electrónica precisa y sin sorpresas de última hora.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="num">01</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg>
+        </div>
+        <h3>Mecánica general</h3>
+        <p>Revisión y reparación de motor, frenos, suspensión y el resto de sistemas mecánicos de tu vehículo.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="num">02</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3s6 6.5 6 11a6 6 0 1 1-12 0c0-4.5 6-11 6-11Z"/></svg>
+        </div>
+        <h3>Mantenimiento del automóvil</h3>
+        <p>Cambios de aceite, filtros, correas y las revisiones periódicas que alargan la vida de tu coche.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="num">03</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
+        </div>
+        <h3>Diagnosis electrónica</h3>
+        <p>Localizamos la avería conectando la centralita a equipos de diagnosis, sin conjeturas ni pruebas de más.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="num">04</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+        </div>
+        <h3>Revisiones pre-ITV</h3>
+        <p>Repasamos cada punto de la inspección antes de que lo haga el técnico oficial, para que pases a la primera.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="num">05</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg>
+        </div>
+        <h3>Reparación multimarca</h3>
+        <p>Trabajamos con todas las marcas y modelos, sin importar dónde compraste tu coche.</p>
+      </div>
+
+      <div class="service-card reveal" style="display:flex; flex-direction:column; justify-content:center; align-items:flex-start; background:var(--ink); border-color:var(--ink);">
+        <h3 style="color:var(--plaster);">¿No ves tu avería aquí?</h3>
+        <p style="color:rgba(245,242,234,0.65); margin-top:8px;">Cuéntanos qué le pasa a tu coche y te decimos si podemos ayudarte.</p>
+        <a href="https://wa.me/34622422018" target="_blank" rel="noopener" class="btn btn--whatsapp" style="margin-top:18px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.4-4.2A8 8 0 1 1 9 18.5L4 20Z"/></svg>
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POR QUÉ ELEGIRNOS ============ -->
+<section class="section why" id="por-que">
+  <div class="container why-grid">
+    <div>
+      <div class="reveal">
+        <span class="eyebrow">Por qué elegirnos</span>
+        <h2 style="font-size:clamp(26px,3.6vw,36px); margin-top:10px;">Un taller de barrio, con equipo de diagnosis profesional</h2>
+      </div>
+
+      <div class="why-list">
+        <div class="why-item reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></div>
+          <div>
+            <h4>Diagnosis electrónica real</h4>
+            <p>Conectamos tu coche a equipos de diagnosis para identificar la avería con precisión, no a ojo.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="2"/></svg></div>
+          <div>
+            <h4>Revisión pre-ITV punto por punto</h4>
+            <p>Pasamos tu coche por los mismos puntos que revisa la ITV antes de que vayas a la inspección oficial.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+          <div>
+            <h4>Trato cercano, de barrio</h4>
+            <p>Te explicamos qué le pasa a tu coche en claro, sin tecnicismos, y sin intermediarios.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg></div>
+          <div>
+            <h4>Multimarca</h4>
+            <p>No importa qué coche tengas: trabajamos con todas las marcas y modelos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="badge-panel">
+        <div class="badge-panel-inner">
+          <div class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            <span>Horario<br>L–V 8:00–16:00</span>
+          </div>
+          <div class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            <span>Barrio<br>Albaicín, Granada</span>
+          </div>
+          <div class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+            <span>Teléfono<br>958 27 09 10</span>
+          </div>
+          <div class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.4-4.2A8 8 0 1 1 9 18.5L4 20Z"/></svg>
+            <span>WhatsApp<br>622 42 20 18</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPINIONES ============ -->
+<section class="section" id="opiniones">
+  <div class="container">
+    <div class="services-head reveal">
+      <div>
+        <span class="eyebrow">Opiniones</span>
+        <h2>Lo que dicen en el barrio</h2>
+      </div>
+      <p>Clientes que han pasado por el taller para revisiones, averías y pre-ITV.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+        </div>
+        <p class="quote">Me hicieron la revisión pre-ITV y detectaron un fallo de luces que no habría visto. Pasé la inspección a la primera.</p>
+        <div class="review-who">
+          <div class="avatar">JM</div>
+          <div><strong>Juan M.</strong><span>Cliente · Albaicín</span></div>
+        </div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+        </div>
+        <p class="quote">Tenía un testigo del motor encendido y con la diagnosis electrónica dieron con el problema en el momento. Muy resolutivos.</p>
+        <div class="review-who">
+          <div class="avatar">LG</div>
+          <div><strong>Laura G.</strong><span>Cliente · Granada</span></div>
+        </div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.9 7-.9L12 2Z"/></svg>
+        </div>
+        <p class="quote">Llevo mi coche desde hace años. Cerca de casa, precios claros y siempre me explican qué le han hecho al vehículo.</p>
+        <div class="review-who">
+          <div class="avatar">AR</div>
+          <div><strong>Antonio R.</strong><span>Cliente · Albaicín</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="reveal reviews-note">* Testimonios de ejemplo para este prototipo — sustituir por reseñas reales (p. ej. mediante el widget de Google Reviews) antes de publicar.</p>
+  </div>
+</section>
+
+<!-- ============ HORARIO + UBICACIÓN ============ -->
+<section class="section find-us" id="ubicacion">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:40px;">
+      <span class="eyebrow">Horario y ubicación</span>
+      <h2 style="font-size:clamp(26px,3.6vw,36px); margin-top:10px; color:var(--plaster);">Encuéntranos en el Albaicín</h2>
+    </div>
+
+    <div class="find-grid">
+      <div class="reveal">
+        <div class="info-card" id="contacto">
+          <span class="eyebrow">Horario de atención</span>
+          <div class="status-row">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Comprobando horario…</span>
+          </div>
+
+          <table class="hours-table">
+            <tbody>
+              <tr data-day="1"><td>Lunes</td><td>8:00 – 16:00</td></tr>
+              <tr data-day="2"><td>Martes</td><td>8:00 – 16:00</td></tr>
+              <tr data-day="3"><td>Miércoles</td><td>8:00 – 16:00</td></tr>
+              <tr data-day="4"><td>Jueves</td><td>8:00 – 16:00</td></tr>
+              <tr data-day="5"><td>Viernes</td><td>8:00 – 16:00</td></tr>
+              <tr data-day="6"><td>Sábado</td><td>Cerrado</td></tr>
+              <tr data-day="0"><td>Domingo</td><td>Cerrado</td></tr>
+            </tbody>
+          </table>
+
+          <div class="addr-block">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            <div>
+              <strong>Cjón. Poco Trigo, 12</strong>
+              <span>Albaicín, 18012 Granada, España</span>
+            </div>
+          </div>
+
+          <div class="contact-lines">
+            <a class="contact-line" href="tel:+34958270910">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+              958 27 09 10 (fijo)
+            </a>
+            <a class="contact-line" href="https://wa.me/34622422018" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.4-4.2A8 8 0 1 1 9 18.5L4 20Z"/></svg>
+              622 42 20 18 (WhatsApp)
+            </a>
+          </div>
+
+          <div class="hero-ctas" style="margin-top:26px;">
+            <a class="btn btn--call" href="tel:+34958270910">Llamar ahora</a>
+            <a class="btn btn--whatsapp" href="https://wa.me/34622422018" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps?q=Cj%C3%B3n.+Poco+Trigo%2C+12%2C+18012+Granada&output=embed"
+            title="Mapa de Talleres Fernández, Cjón. Poco Trigo 12, Granada"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+          <div class="map-foot">
+            <span>Cjón. Poco Trigo, 12 · Albaicín, 18012 Granada</span>
+            <a class="btn btn--ghost" style="padding:9px 16px; font-size:12.5px;" href="https://www.google.com/maps/dir/?api=1&destination=Cj%C3%B3n.+Poco+Trigo%2C+12%2C+18012+Granada" target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe stripe--thin"></div>
+
+<!-- ============ CTA BANNER ============ -->
+<section class="cta-banner">
+  <div class="container cta-inner">
+    <h2>¿Se acerca la ITV? Revisamos tu coche antes de que lo haga el inspector.</h2>
+    <div class="cta-actions">
+      <a class="btn btn--call" href="tel:+34958270910">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+        958 27 09 10
+      </a>
+      <a class="btn btn--whatsapp" href="https://wa.me/34622422018" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.4-4.2A8 8 0 1 1 9 18.5L4 20Z"/></svg>
+        Pide cita por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Talleres Fernández</strong>
+        <p>Taller mecánico multimarca en el corazón del Albaicín. Mecánica general, mantenimiento, diagnosis electrónica y revisiones pre-ITV.</p>
+      </div>
+      <div>
+        <h5>Navegación</h5>
+        <ul class="flinks">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#por-que">Por qué elegirnos</a></li>
+          <li><a href="#opiniones">Opiniones</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <ul class="fcontact">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            Cjón. Poco Trigo, 12, Albaicín, 18012 Granada
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+            <a href="tel:+34958270910">958 27 09 10</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.4-4.2A8 8 0 1 1 9 18.5L4 20Z"/></svg>
+            <a href="https://wa.me/34622422018" target="_blank" rel="noopener">622 42 20 18 (WhatsApp)</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            Lunes a viernes, 8:00–16:00
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Talleres Fernández · Albaicín, Granada</span>
+      <span>Prototipo web · No es un sitio publicado</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ STICKY MOBILE BAR ============ -->
+<div class="mobile-bar">
+  <a class="btn btn--call" href="tel:+34958270910">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+    Llamar
+  </a>
+  <a class="btn btn--whatsapp" href="https://wa.me/34622422018" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.4-4.2A8 8 0 1 1 9 18.5L4 20Z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<script>
+  // Mobile nav toggle
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobilePanel = document.getElementById('mobilePanel');
+  burgerBtn.addEventListener('click', () => {
+    const isOpen = mobilePanel.classList.toggle('open');
+    burgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  mobilePanel.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobilePanel.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+
+    const gaugeCard = document.getElementById('gaugeCard');
+    const gaugeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          gaugeCard.classList.add('gauge-in-view');
+          gaugeObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    gaugeObserver.observe(gaugeCard);
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  // Open/closed status based on Europe/Madrid time (L-V 8:00-16:00)
+  function updateStatus() {
+    const now = new Date();
+    const madridStr = now.toLocaleString('en-US', { timeZone: 'Europe/Madrid', hour12: false });
+    const madridNow = new Date(madridStr);
+    const day = madridNow.getDay(); // 0 Sun - 6 Sat
+    const hour = madridNow.getHours() + madridNow.getMinutes() / 60;
+
+    const dot = document.getElementById('statusDot');
+    const text = document.getElementById('statusText');
+    const isOpen = day >= 1 && day <= 5 && hour >= 8 && hour < 16;
+
+    if (isOpen) {
+      dot.className = 'status-dot open';
+      const remaining = 16 - hour;
+      const h = Math.floor(remaining);
+      const m = Math.round((remaining - h) * 60);
+      text.textContent = 'Abierto ahora · cierra a las 16:00';
+    } else {
+      dot.className = 'status-dot closed';
+      text.textContent = day === 0 || day === 6
+        ? 'Cerrado hoy · abrimos el lunes a las 8:00'
+        : (hour < 8 ? 'Cerrado · abrimos hoy a las 8:00' : 'Cerrado · abrimos mañana a las 8:00');
+    }
+
+    document.querySelectorAll('.hours-table tr').forEach(tr => {
+      tr.classList.toggle('today', parseInt(tr.dataset.day, 10) === day);
+    });
+  }
+  updateStatus();
+  setInterval(updateStatus, 60000);
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
